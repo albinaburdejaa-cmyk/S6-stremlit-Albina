@@ -36,8 +36,7 @@ with st.sidebar:
     page = st.radio("Choose a section:", [
         "🏠 Home",
         "🗺️ Trail Explorer",
-        "📊 Statistics",
-        "🔗 Resources",
+        " Resources",
         "💬 Community"
     ])
 
@@ -378,70 +377,7 @@ elif page == "🗺️ Trail Explorer":
         mime="text/csv"
     )
 
-elif page == "📊 Statistics":
-    st.header("📊 MTB Trails Statistics")
-    
-    col1, col2, col3, col4 = st.columns(4)
-    
-    with col1:
-        st.metric("Total Trails", len(df_trails), "in database")
-    with col2:
-        st.metric("Regions", df_trails["Region"].nunique(), "covered")
-    with col3:
-        st.metric("Avg Length", f"{df_trails['Length (km)'].mean():.1f} km")
-    with col4:
-        st.metric("Avg Elevation", f"{df_trails['Elevation Gain (m)'].mean():.0f} m")
-    
-    st.markdown("---")
-    
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.subheader("🗺️ Trails by Region")
-        region_counts = df_trails["Region"].value_counts().sort_values(ascending=False)
-        st.bar_chart(region_counts)
-    
-    with col2:
-        st.subheader("📈 Trails by Difficulty")
-        difficulty_order = {"Green": 1, "Blue": 2, "Red": 3, "Black": 4}
-        difficulty_counts = df_trails["Difficulty"].value_counts()
-        difficulty_counts = difficulty_counts.reindex(['Green', 'Blue', 'Red', 'Black'], fill_value=0)
-        st.bar_chart(difficulty_counts)
-    
-    st.markdown("---")
-    
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.subheader("🚴 Trails by Type")
-        type_counts = df_trails["Type"].value_counts()
-        st.bar_chart(type_counts)
-    
-    with col2:
-        st.subheader("⛰️ Average Elevation by Region")
-        avg_elevation = df_trails.groupby("Region")["Elevation Gain (m)"].mean().sort_values(ascending=False)
-        st.bar_chart(avg_elevation)
-    
-    st.markdown("---")
-    
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.subheader("📏 Trail Length Distribution")
-        st.line_chart(df_trails["Length (km)"].sort_values().reset_index(drop=True))
-    
-    with col2:
-        st.subheader("🏔️ Average Trail Length by Region")
-        avg_length = df_trails.groupby("Region")["Length (km)"].mean().sort_values(ascending=False)
-        st.bar_chart(avg_length)
-    
-    st.markdown("---")
-    
-    st.subheader("📋 Difficulty Distribution by Region")
-    pivot_data = pd.crosstab(df_trails["Region"], df_trails["Difficulty"])
-    st.bar_chart(pivot_data)
-
-elif page == "🔗 Resources":
+elif page == " Resources":
     st.header("📚 MTB Resources & Websites")
     
     resources = {
